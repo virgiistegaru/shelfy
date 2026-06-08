@@ -1,0 +1,105 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Shelfy.ViewModels"
+             xmlns:models="clr-namespace:Shelfy.Models"
+             x:Class="Shelfy.Views.AddBookView"
+             x:Name="Root"
+             x:DataType="vm:AddBookViewModel"
+             Background="#FFFFFF"
+             Padding="24">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" MaxHeight="760">
+    <StackPanel Spacing="16" HorizontalAlignment="Stretch" MaxWidth="520">
+      <TextBlock Text="Add New Book" FontSize="20" FontWeight="Bold" Foreground="#111827"/>
+      
+      <TextBlock Text="Auto-fill via OpenLibrary (Optional)" FontSize="12" FontWeight="SemiBold" Foreground="#4F46E5"/>
+      <Grid ColumnDefinitions="* Auto" ColumnSpacing="10">
+        <TextBox Grid.Column="0" 
+                 MinWidth="0"
+                 PlaceholderText="Enter ISBN, title, or author" 
+                 Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                 VerticalAlignment="Center"/>
+        <Button Grid.Column="1" 
+                Content="Search" 
+                Command="{Binding FetchBookCommand}" 
+                IsEnabled="{Binding CanSearch}"
+                Background="#4F46E5" 
+                Foreground="White"
+                CornerRadius="6"/>
+      </Grid>
+
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsSearching}" Height="4" Margin="0 -8 0 0"/>
+
+      <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+
+      <ListBox ItemsSource="{Binding SearchResults}" Margin="0 8 0 0" IsVisible="{Binding HasSearchResults}" Background="Transparent" BorderThickness="0">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="models:Book">
+            <Button Command="{Binding DataContext.SelectSearchResultCommand, ElementName=Root}" CommandParameter="{Binding}" Background="Transparent" BorderThickness="0" HorizontalAlignment="Stretch">
+              <Border Background="#F3F4F6" CornerRadius="10" Padding="10" Margin="0 4" BorderBrush="#E5E7EB" BorderThickness="1">
+                <StackPanel>
+                  <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="#111827" TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding Author}" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+            </Button>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <Separator Height="1" Background="#E5E7EB" Margin="0 4"/>
+
+      <StackPanel Spacing="6">
+      <TextBlock Text="Title" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+      <TextBox Text="{Binding Title, Mode=TwoWay}" PlaceholderText="e.g., Matilda"/>
+    </StackPanel>
+
+    <StackPanel Spacing="6">
+      <TextBlock Text="Author" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+      <TextBox Text="{Binding Author, Mode=TwoWay}" PlaceholderText="e.g., Roald Dahl"/>
+    </StackPanel>
+
+    <Grid ColumnDefinitions="* *" ColumnSpacing="12">
+      <StackPanel Grid.Column="0" Spacing="6">
+        <TextBlock Text="Pages" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+        <TextBox Text="{Binding Pages, Mode=TwoWay}" PlaceholderText="240"/>
+      </StackPanel>
+      
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Text="Publish Year" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+        <TextBox Text="{Binding Year, Mode=TwoWay}" PlaceholderText="1988"/>
+      </StackPanel>
+    </Grid>
+
+    <StackPanel Spacing="6">
+      <TextBlock Text="Genre" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+      <TextBox Text="{Binding Genre, Mode=TwoWay}" PlaceholderText="Children's Fiction"/>
+    </StackPanel>
+
+    <StackPanel Spacing="6">
+      <TextBlock Text="Description" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+      <TextBox Text="{Binding Description, Mode=TwoWay}" AcceptsReturn="True" TextWrapping="Wrap" Height="88" PlaceholderText="Add a short summary or note."/>
+    </StackPanel>
+
+    <Button Content="Save Book to Library" 
+            HorizontalAlignment="Stretch" 
+            HorizontalContentAlignment="Center"
+            Padding="12" 
+            Margin="0 10 0 0"
+            Command="{Binding SaveBookCommand}"
+            Background="#059669" 
+            Foreground="White" 
+            FontWeight="Bold"
+            CornerRadius="8"/>
+    <Button Content="Cancel" 
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Center"
+            Padding="12" 
+            Background="#F3F4F6"
+            Foreground="#374151"
+            FontWeight="SemiBold"
+            CornerRadius="8"
+            Command="{Binding CancelCommand}"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

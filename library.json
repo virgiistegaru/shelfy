@@ -1,0 +1,17 @@
+[
+  {
+    "Id": 0,
+    "Title": "Harry Potter and the Philosopher\u0027s Stone",
+    "Author": "J. K. Rowling",
+    "Genre": "Fiction",
+    "Year": 1997,
+    "Status": 0,
+    "Rating": 0,
+    "Description": "Fetched from OpenLibrary search.",
+    "ImageCoverUrl": "https://via.placeholder.com/120x180.png?text=No\u002BCover",
+    "OpenLibraryEditionKey": "",
+    "OpenLibraryWorkKey": "",
+    "PagesNumber": 280,
+    "ISBN": null
+  }
+]

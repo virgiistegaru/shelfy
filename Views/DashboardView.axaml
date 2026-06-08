@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Shelfy.ViewModels"
+             xmlns:models="clr-namespace:Shelfy.Models"
+             x:Class="Shelfy.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel"
+             mc:Ignorable="d"
+             Background="#FAFAFA">
+  
+  <UserControl.Styles>
+    <Style Selector="ProgressBar">
+      <Setter Property="Background" Value="#E5E7EB"/>
+      <Setter Property="Foreground" Value="#8B5CF6"/>
+      <Setter Property="CornerRadius" Value="4"/>
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer>
+    <Grid RowDefinitions="Auto, Auto, *" RowSpacing="24" Margin="32">
+      
+      <StackPanel Grid.Row="0" Spacing="6">
+        <TextBlock Text="Dashboard" FontSize="28" FontWeight="Bold" Foreground="#111827" />
+        <TextBlock Text="A quick overview of your reading progress and newest collection additions." Foreground="#6B7280" FontSize="14" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <WrapPanel Grid.Row="1" Orientation="Horizontal">
+        <Border Background="#FFFFFF" Width="160" CornerRadius="12" Padding="16" Margin="0,0,16,16" BorderBrush="#F3F4F6" BorderThickness="1">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Total books" FontSize="12" Foreground="#6B7280" FontWeight="Medium" />
+            <TextBlock Text="{Binding TotalBooks}" FontSize="26" FontWeight="Bold" Foreground="#111827" />
+          </StackPanel>
+        </Border>
+        <Border Background="#FFFFFF" Width="160" CornerRadius="12" Padding="16" Margin="0,0,16,16" BorderBrush="#F3F4F6" BorderThickness="1">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Reading now" FontSize="12" Foreground="#2563EB" FontWeight="Medium" />
+            <TextBlock Text="{Binding InProgressBooks}" FontSize="26" FontWeight="Bold" Foreground="#2563EB" />
+          </StackPanel>
+        </Border>
+        <Border Background="#FFFFFF" Width="160" CornerRadius="12" Padding="16" Margin="0,0,16,16" BorderBrush="#F3F4F6" BorderThickness="1">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Completed" FontSize="12" Foreground="#059669" FontWeight="Medium" />
+            <TextBlock Text="{Binding CompletedBooks}" FontSize="26" FontWeight="Bold" Foreground="#059669" />
+          </StackPanel>
+        </Border>
+        <Border Background="#FFFFFF" Width="160" CornerRadius="12" Padding="16" Margin="0,0,0,16" BorderBrush="#F3F4F6" BorderThickness="1">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Average rating" FontSize="12" Foreground="#D97706" FontWeight="Medium" />
+            <TextBlock Text="{Binding AverageRating, StringFormat='{}{0:N1}'}" FontSize="26" FontWeight="Bold" Foreground="#D97706" />
+          </StackPanel>
+        </Border>
+      </WrapPanel>
+
+      <Grid Grid.Row="2" ColumnDefinitions="*, *" ColumnSpacing="24">
+        
+        <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="12" Padding="20" VerticalAlignment="Top">
+          <StackPanel Spacing="16">
+            <TextBlock Text="Recent books" FontSize="18" FontWeight="SemiBold" Foreground="#111827"/>
+            <ItemsControl ItemsSource="{Binding RecentBooks}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:Book">
+                  <Border Background="#F9FAFB" CornerRadius="8" Padding="12" Margin="0,0,0,8" BorderBrush="#F3F4F6" BorderThickness="1">
+                    <Grid ColumnDefinitions="*, Auto">
+                      <StackPanel Spacing="4" Grid.Column="0">
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="#111827" FontSize="14"/>
+                        <TextBlock Text="{Binding Author}" FontSize="12" Foreground="#6B7280" />
+                      </StackPanel>
+                      <Border Grid.Column="1" VerticalAlignment="Center" Background="#E0E7FF" CornerRadius="6" Padding="8,4">
+                        <TextBlock Text="{Binding Genre}" FontSize="10" Foreground="#4F46E5" FontWeight="Medium"/>
+                      </Border>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="12" Padding="20" VerticalAlignment="Top">
+          <StackPanel Spacing="20">
+            <TextBlock Text="Your reading profile" FontSize="18" FontWeight="SemiBold" Foreground="#111827"/>
+            
+            <StackPanel Spacing="4">
+              <TextBlock Text="Top genre" FontSize="12" Foreground="#6B7280" />
+              <TextBlock Text="{Binding TopGenre}" FontSize="16" FontWeight="SemiBold" Foreground="#111827" />
+            </StackPanel>
+            
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*, Auto">
+                <TextBlock Grid.Column="0" Text="Completion rate" FontWeight="Medium" Foreground="#374151" FontSize="13"/>
+                <TextBlock Grid.Column="1" Text="{Binding CompletionRate, StringFormat='{}{0:N0}%'}" FontSize="12" Foreground="#6B7280" FontWeight="Medium"/>
+              </Grid>
+              <ProgressBar Value="{Binding CompletionRate}" Minimum="0" Maximum="100" Height="6" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*, Auto">
+                <TextBlock Grid.Column="0" Text="Reading pace" FontWeight="Medium" Foreground="#374151" FontSize="13"/>
+                <TextBlock Grid.Column="1" Text="{Binding ReadingRate, StringFormat='{}{0:N0}%'}" FontSize="12" Foreground="#6B7280" FontWeight="Medium"/>
+              </Grid>
+              <ProgressBar Value="{Binding ReadingRate}" Minimum="0" Maximum="100" Height="6" Foreground="#10B981" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

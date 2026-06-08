@@ -1,0 +1,152 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Shelfy.ViewModels"
+             x:Class="Shelfy.Views.StatisticsView"
+             x:DataType="vm:StatisticsViewModel"
+             mc:Ignorable="d"
+             Background="#FAFAFA">
+  
+  <UserControl.Styles>
+    <Style Selector="ProgressBar">
+      <Setter Property="Background" Value="#E5E7EB"/>
+      <Setter Property="Foreground" Value="#4F46E5"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Height" Value="6"/>
+    </Style>
+    
+    <Style Selector="ProgressBar.completed">
+      <Setter Property="Foreground" Value="#059669"/>
+    </Style>
+    <Style Selector="ProgressBar.reading">
+      <Setter Property="Foreground" Value="#2563EB"/>
+    </Style>
+    <Style Selector="ProgressBar.not-started">
+      <Setter Property="Foreground" Value="#6B7280"/>
+    </Style>
+    <Style Selector="ProgressBar.abandoned">
+      <Setter Property="Foreground" Value="#DC2626"/>
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="24" Margin="32" MaxWidth="1000" HorizontalAlignment="Stretch">
+      
+      <StackPanel Spacing="6">
+        <TextBlock Text="Statistics" FontSize="28" FontWeight="Bold" Foreground="#111827" />
+        <TextBlock Text="Detailed reading statistics and status breakdown for your library." Foreground="#6B7280" FontSize="14" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <WrapPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
+        <Border Width="200" Margin="0 0 16 16" Background="#FFFFFF" CornerRadius="12" Padding="16" BorderBrush="#E5E7EB" BorderThickness="1">
+          <StackPanel Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="Total books" FontSize="12" Foreground="#6B7280" FontWeight="Medium" />
+            <TextBlock Text="{Binding TotalBooks}" FontSize="26" FontWeight="Bold" Foreground="#111827" />
+          </StackPanel>
+        </Border>
+        
+        <Border Width="200" Margin="0 0 16 16" Background="#FFFFFF" CornerRadius="12" Padding="16" BorderBrush="#E5E7EB" BorderThickness="1">
+          <StackPanel Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="Total pages" FontSize="12" Foreground="#6B7280" FontWeight="Medium" />
+            <TextBlock Text="{Binding TotalPages}" FontSize="26" FontWeight="Bold" Foreground="#111827" />
+          </StackPanel>
+        </Border>
+        
+        <Border Width="200" Margin="0 0 16 16" Background="#FFFFFF" CornerRadius="12" Padding="16" BorderBrush="#E5E7EB" BorderThickness="1">
+          <StackPanel Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="Average rating" FontSize="12" Foreground="#D97706" FontWeight="Medium" />
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <TextBlock Text="⭐" FontSize="22" VerticalAlignment="Center"/>
+              <TextBlock Text="{Binding AverageRating, StringFormat='{}{0:N1}'}" FontSize="26" FontWeight="Bold" Foreground="#D97706" VerticalAlignment="Center"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        
+        <Border Width="200" Margin="0 0 0 16" Background="#FFFFFF" CornerRadius="12" Padding="16" BorderBrush="#E5E7EB" BorderThickness="1">
+          <StackPanel Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="Favorite genre" FontSize="12" Foreground="#4F46E5" FontWeight="Medium" />
+            <TextBlock Text="{Binding FavoriteGenre}" FontSize="20" FontWeight="Bold" Foreground="#4F46E5" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </WrapPanel>
+
+      <Grid ColumnDefinitions="* *" RowDefinitions="Auto" RowSpacing="24" ColumnSpacing="24">
+        
+        <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="12" Padding="20" VerticalAlignment="Top">
+          <StackPanel Spacing="20">
+            <TextBlock Text="Reading status" FontSize="18" FontWeight="SemiBold" Foreground="#111827" />
+
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="* Auto">
+                <TextBlock Grid.Column="0" Text="Completed" FontWeight="Medium" Foreground="#374151" FontSize="13" />
+                <TextBlock Grid.Column="1" Text="{Binding CompletedRate, StringFormat='{}{0:N0}%'}" FontSize="12" Foreground="#6B7280" FontWeight="Medium" />
+              </Grid>
+              <ProgressBar Classes="completed" Value="{Binding CompletedRate}" Minimum="0" Maximum="100" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="* Auto">
+                <TextBlock Grid.Column="0" Text="Reading" FontWeight="Medium" Foreground="#374151" FontSize="13" />
+                <TextBlock Grid.Column="1" Text="{Binding ReadingRate, StringFormat='{}{0:N0}%'}" FontSize="12" Foreground="#6B7280" FontWeight="Medium" />
+              </Grid>
+              <ProgressBar Classes="reading" Value="{Binding ReadingRate}" Minimum="0" Maximum="100" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="* Auto">
+                <TextBlock Grid.Column="0" Text="Not started" FontWeight="Medium" Foreground="#374151" FontSize="13" />
+                <TextBlock Grid.Column="1" Text="{Binding NotStartedRate, StringFormat='{}{0:N0}%'}" FontSize="12" Foreground="#6B7280" FontWeight="Medium" />
+              </Grid>
+              <ProgressBar Classes="not-started" Value="{Binding NotStartedRate}" Minimum="0" Maximum="100" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="* Auto">
+                <TextBlock Grid.Column="0" Text="Abandoned" FontWeight="Medium" Foreground="#374151" FontSize="13" />
+                <TextBlock Grid.Column="1" Text="{Binding AbandonedRate, StringFormat='{}{0:N0}%'}" FontSize="12" Foreground="#6B7280" FontWeight="Medium" />
+              </Grid>
+              <ProgressBar Classes="abandoned" Value="{Binding AbandonedRate}" Minimum="0" Maximum="100" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="12" Padding="20" VerticalAlignment="Top">
+          <StackPanel Spacing="24">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Your reading trends" FontSize="18" FontWeight="SemiBold" Foreground="#111827" />
+              <TextBlock Text="Insights and breakdown based on your entire collection's metrics." Foreground="#6B7280" FontSize="13" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Border Height="1" Background="#F3F4F6"/>
+
+            <Grid ColumnDefinitions="* *" RowDefinitions="Auto Auto" RowSpacing="20" ColumnSpacing="20">
+              <StackPanel Grid.Row="0" Grid.Column="0" Spacing="6">
+                <TextBlock Text="Most popular genre" FontSize="12" Foreground="#6B7280" FontWeight="Medium" />
+                <Border Background="#EEF2FF" CornerRadius="6" Padding="10 6" HorizontalAlignment="Left">
+                  <TextBlock Text="{Binding FavoriteGenre}" FontSize="14" FontWeight="SemiBold" Foreground="#4F46E5" TextWrapping="Wrap" />
+                </Border>
+              </StackPanel>
+
+              <StackPanel Grid.Row="0" Grid.Column="1" Spacing="6">
+                <TextBlock Text="Overall volume" FontSize="12" Foreground="#6B7280" FontWeight="Medium" />
+                <Border Background="#F9FAFB" CornerRadius="6" Padding="10 6" HorizontalAlignment="Left" BorderBrush="#E5E7EB" BorderThickness="1">
+                  <TextBlock Text="{Binding TotalPages, StringFormat='{}{0} total pages'}" FontSize="13" FontWeight="SemiBold" Foreground="#374151" TextWrapping="Wrap" />
+                </Border>
+              </StackPanel>
+            </Grid>
+
+            <Border Background="#F0BDF8" CornerRadius="8" Padding="14 12">
+              <Grid ColumnDefinitions="Auto *">
+                <Border Grid.Column="0" Width="4" Height="32" Background="#8B5CF6" CornerRadius="2" Margin="0 0 12 0"/>
+                <TextBlock Grid.Column="1" Text="Tip: Keep your collection updated by editing page counts and status regularly to generate more precise monthly reading velocity metrics." 
+                           FontSize="12" Foreground="#5B21B6" TextWrapping="Wrap" LineHeight="16" FontWeight="Medium"/>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </Border>
+        
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

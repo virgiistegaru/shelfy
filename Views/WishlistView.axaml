@@ -1,0 +1,174 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Shelfy.ViewModels"
+             xmlns:models="clr-namespace:Shelfy.Models"
+             xmlns:views="clr-namespace:Shelfy.Views"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             x:Class="Shelfy.Views.WishlistView"
+             x:Name="Root"
+             x:DataType="vm:WishlistViewModel"
+             Background="#FAFAFA">
+
+  <Grid ColumnDefinitions="* 350" ColumnSpacing="0">
+    <StackPanel Grid.Column="0" Spacing="0">
+      
+      <Border Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="0 0 1 1" Padding="24">
+        <Grid ColumnDefinitions="* Auto">
+          <StackPanel Grid.Column="0" Spacing="4">
+            <TextBlock Text="Wishlist" FontSize="24" FontWeight="Bold" Foreground="#111827"/>
+            <TextBlock Text="{Binding TotalWishlisted, StringFormat='Total: {0} books'}" FontSize="12" Foreground="#6B7280"/>
+          </StackPanel>
+          
+          <Button Grid.Column="1" 
+                  Content="Export PDF" 
+                  Command="{Binding ExportToPdfCommand}"
+                  Background="#10B981" 
+                  Foreground="White"
+                  FontWeight="SemiBold"
+                  Padding="16,10"
+                  CornerRadius="6"
+                  VerticalAlignment="Center"/>
+        </Grid>
+      </Border>
+
+      <Border Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="0 0 1 1" Padding="24">
+        <Grid ColumnDefinitions="* Auto" ColumnSpacing="10">
+          <TextBox Grid.Column="0"
+                   PlaceholderText="Search by title or author..."
+                   Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                   VerticalAlignment="Center"/>
+          <Button Grid.Column="1" 
+                  Content="Clear" 
+                  Command="{Binding ClearSearchCommand}"
+                  Background="#F3F4F6" 
+                  Foreground="#374151"
+                  CornerRadius="6"/>
+        </Grid>
+      </Border>
+
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl ItemsSource="{Binding FilteredBooks}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="models:Book">
+              <Button Command="{Binding DataContext.SelectBookCommand, ElementName=Root}" 
+                      CommandParameter="{Binding}"
+                      Background="Transparent" 
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch"
+                      Padding="16"
+                      Margin="0"
+                      BorderBrush="#E5E7EB" 
+                      BorderThickness="0,0,1,1">
+                
+                <Grid ColumnDefinitions="50, *" ColumnSpacing="12">
+                  <Border Grid.Column="0" CornerRadius="4" ClipToBounds="True" Width="42" Height="60" Background="#F3F4F6" VerticalAlignment="Center">
+                    <asyncImageLoader:AdvancedImage Source="{Binding ImageCoverUrl}" Stretch="UniformToFill"/>
+                  </Border>
+                  
+                  <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="#111827" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Author}" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <Border Background="#E5E7EB" CornerRadius="3">
+                        <TextBlock Text="{Binding Genre}" FontSize="11" Foreground="#374151" Margin="4,2"/>
+                      </Border>
+                      <TextBlock Text="{Binding PagesNumber, StringFormat='{}{0} pages'}" FontSize="11" Foreground="#9CA3AF" VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </StackPanel>
+                </Grid>
+                
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+
+      <Border Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="0 1 1 0" Padding="24">
+        <Button Content="+ Add Book to Wishlist" 
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Padding="12"
+                Command="{Binding AddBookCommand}"
+                Background="#4F46E5" 
+                Foreground="White" 
+                FontWeight="SemiBold"
+                CornerRadius="8"/>
+      </Border>
+    </StackPanel>
+
+    <Border Grid.Column="1" 
+            Background="#FFFFFF" 
+            BorderBrush="#E5E7EB" 
+            BorderThickness="1 0 0 0"
+            IsVisible="{Binding IsBookDetailsVisible}">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="16" MaxWidth="320">
+          <TextBlock Text="Book Details" FontSize="16" FontWeight="Bold" Foreground="#111827"/>
+          
+          <Border CornerRadius="8" ClipToBounds="True" HorizontalAlignment="Center" Width="140" Height="200" Background="#F3F4F6" BoxShadow="0 4 12 #15000000" Margin="0,0,0,10">
+            <asyncImageLoader:AdvancedImage Source="{Binding SelectedBook.ImageCoverUrl}" Stretch="UniformToFill"/>
+          </Border>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="Title" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedBook.Title}" FontSize="14" Foreground="#111827" TextWrapping="Wrap"/>
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="Author" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedBook.Author}" FontSize="14" Foreground="#111827" TextWrapping="Wrap"/>
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="Genre" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedBook.Genre}" FontSize="14" Foreground="#111827"/>
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="Pages" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedBook.PagesNumber}" FontSize="14" Foreground="#111827"/>
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="Year" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedBook.Year}" FontSize="14" Foreground="#111827"/>
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Text="Description" FontSize="12" Foreground="#374151" FontWeight="Medium"/>
+            <TextBlock Text="{Binding SelectedBook.Description}" FontSize="13" Foreground="#6B7280" TextWrapping="Wrap"/>
+          </StackPanel>
+
+          <Button Content="Move to Library" 
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Padding="12"
+                  Margin="0 8 0 0"
+                  Command="{Binding MoveToLibraryCommand}"
+                  Background="#059669" 
+                  Foreground="White" 
+                  FontWeight="SemiBold"
+                  CornerRadius="8"/>
+
+          <Button Content="Remove from Wishlist" 
+                  HorizontalAlignment="Stretch"
+                  HorizontalContentAlignment="Center"
+                  Padding="12"
+                  Command="{Binding RemoveBookCommand}"
+                  Background="#DC2626" 
+                  Foreground="White" 
+                  FontWeight="SemiBold"
+                  CornerRadius="8"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <Border Grid.Column="1" 
+            Background="#FFFFFF" 
+            BorderBrush="#E5E7EB" 
+            BorderThickness="1 0 0 0"
+            IsVisible="{Binding IsAddBookPanelOpen}">
+      <views:AddBookView DataContext="{Binding AddBookViewModel}"/>
+    </Border>
+  </Grid>
+</UserControl>

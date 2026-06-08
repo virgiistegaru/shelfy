@@ -1,0 +1,32 @@
+[
+  {
+    "Id": 0,
+    "Title": "Patul lui Procust",
+    "Author": "Camil Petrescu",
+    "Genre": "Fiction",
+    "Year": 1973,
+    "Status": 0,
+    "Rating": 0,
+    "Description": "Fetched from OpenLibrary search.",
+    "ImageCoverUrl": "https://via.placeholder.com/120x180.png?text=No\u002BCover",
+    "OpenLibraryEditionKey": "",
+    "OpenLibraryWorkKey": "",
+    "PagesNumber": 280,
+    "ISBN": null
+  },
+  {
+    "Id": 0,
+    "Title": "Invitat\u0326ia la vals",
+    "Author": "Mihail Drumes\u0326",
+    "Genre": "Fiction",
+    "Year": 1986,
+    "Status": 0,
+    "Rating": 0,
+    "Description": "Fetched from OpenLibrary search.",
+    "ImageCoverUrl": "https://via.placeholder.com/120x180.png?text=No\u002BCover",
+    "OpenLibraryEditionKey": "",
+    "OpenLibraryWorkKey": "",
+    "PagesNumber": 280,
+    "ISBN": null
+  }
+]

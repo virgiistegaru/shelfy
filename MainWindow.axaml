@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:Shelfy.Views"
+        xmlns:vm="clr-namespace:Shelfy.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="650"
+        x:Class="Shelfy.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Shelfy"
+        Background="#FAFAFA">
+
+    <Window.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type vm:LibraryViewModel}">
+            <views:LibraryView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:WishlistViewModel}">
+            <views:WishlistView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:StatisticsViewModel}">
+            <views:StatisticsView />
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView />
+        </DataTemplate>
+    </Window.DataTemplates>
+
+    <Window.Styles>
+        <Style Selector="Button.nav-btn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#4E4E4E"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+        
+        <Style Selector="Button.nav-btn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#EEF2FF"/>
+            <Setter Property="Foreground" Value="#2563EB"/>
+        </Style>
+        
+        <Style Selector="Button.nav-btn:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E0E7FF"/>
+            <Setter Property="Foreground" Value="#4F46E5"/>
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#F3F4F6"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="240, *">
+        <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="0,0,1,0" Padding="16,24">
+            <Grid RowDefinitions="Auto, *">
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="8,0,0,32">
+                    <Border Width="28" Height="28" Background="#4F46E5" CornerRadius="6"/>
+                    <TextBlock Text="Shelfy" FontSize="20" FontWeight="Bold" Foreground="#111827" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Spacing="4">
+                    <Button Classes="nav-btn" Content="Dashboard" Command="{Binding ShowDashboardCommand}"/>
+                    <Button Classes="nav-btn" Content="Library" Command="{Binding ShowLibraryCommand}"/>
+                    <Button Classes="nav-btn" Content="Wishlist" Command="{Binding ShowWishlistCommand}"/>
+                    <Button Classes="nav-btn" Content="Statistics" Command="{Binding ShowStatisticsCommand}"/>
+                    <Button Classes="nav-btn" Content="Settings" Command="{Binding ShowSettingsCommand}"/>
+                </StackPanel>
+                
+            </Grid>
+        </Border>
+
+        <ContentControl Grid.Column="1" Content="{Binding CurrentView}" />
+    </Grid>
+</Window>
